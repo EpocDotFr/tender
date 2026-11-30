@@ -95,7 +95,7 @@ except OSError:
     ...
 ```
 
-### Inspecting the response
+#### Inspecting the response
 
 Several attributes and methods in `tender.Response` are available:
 
@@ -138,6 +138,13 @@ Several attributes and methods in `tender.Response` are available:
 > [!NOTE]
 > Tender automatically registers the `gemini` scheme in `urllib.parse` upon importing. That will make functions like
 > `urljoin()` work as expected.
+
+## Roadmap
+
+  - [TOFU](https://en.wikipedia.org/wiki/Trust_on_first_use) handling facilities
+  - Support for [subscriptions](https://geminiprotocol.net/docs/companion/subscription.gmi)
+  - Support for [robots.txt](https://geminiprotocol.net/docs/companion/robots.gmi)
+  - Support for streamed body reading (gemtext parsing as well)
 
 ## Development
 
