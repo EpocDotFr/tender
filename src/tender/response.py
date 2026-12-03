@@ -38,86 +38,81 @@ class Response:
         except ValueError:
             raise ValueError(f'Malformed status: {status}') from None
 
-        if Response.is_input(status):
-            try:
-                prompt = await reader.readuntil(b'\r\n')
-            except (asyncio.IncompleteReadError, asyncio.LimitOverrunError):
-                raise ValueError('No prompt received') from None
-
-            return Response(status, prompt=prompt[:-2].decode(errors='replace'))
-        elif Response.is_success(status):
-            try:
-                mime_type = await reader.readuntil(b'\r\n')
-            except asyncio.IncompleteReadError:
-                mime_type = None
-            except asyncio.LimitOverrunError:
-                raise ValueError('MIME too long') from None
-
-            mime_type = Response.parse_mime_type(mime_type[:-2] if mime_type else None)
-
-            body = (await reader.read()) or b''
-            gemtext = None
-
-            if body and mime_type.media_type == 'text/gemini':
+        match status // 10:
+            case 1: # Input
                 try:
-                    body_decoded = body.decode(mime_type.parameters.get('charset', 'utf-8'), errors='replace')
-                except LookupError:
-                    body_decoded = body.decode('utf-8', errors='replace')
+                    prompt = await reader.readuntil(b'\r\n')
+                except (asyncio.IncompleteReadError, asyncio.LimitOverrunError):
+                    raise ValueError('No prompt received') from None
 
-                gemtext = Gemtext.create(
-                    body_decoded,
-                    mime_type.parameters.get('lang')
+                return Response(status, prompt=prompt[:-2].decode(errors='replace'))
+            case 2: # Success
+                try:
+                    mime_type = await reader.readuntil(b'\r\n')
+                except asyncio.IncompleteReadError:
+                    mime_type = None
+                except asyncio.LimitOverrunError:
+                    raise ValueError('MIME too long') from None
+
+                mime_type = Response.parse_mime_type(mime_type[:-2] if mime_type else None)
+
+                body = (await reader.read()) or b''
+                gemtext = None
+
+                if body and mime_type.media_type == 'text/gemini':
+                    try:
+                        body_decoded = body.decode(mime_type.parameters.get('charset', 'utf-8'), errors='replace')
+                    except LookupError:
+                        body_decoded = body.decode('utf-8', errors='replace')
+
+                    gemtext = Gemtext.create(
+                        body_decoded,
+                        mime_type.parameters.get('lang')
+                    )
+
+                return Response(status, mime_type=mime_type, body=body, gemtext=gemtext)
+            case 3: # Redirect
+                try:
+                    url = await reader.readuntil(b'\r\n')
+                except (asyncio.IncompleteReadError, asyncio.LimitOverrunError):
+                    raise ValueError('No url received') from None
+
+                return Response(status, url=url[:-2].decode(errors='replace'))
+            case 4 | 5 | 6:  # Temporary failure, permanent failure, auth
+                try:
+                    error_msg = await reader.readuntil(b'\r\n')
+                except asyncio.IncompleteReadError as e:
+                    error_msg = e.partial
+                except asyncio.LimitOverrunError:
+                    raise ValueError('Error message too long') from None
+
+                return Response(
+                    status,
+                    error_msg=error_msg.removesuffix(b'\r\n').decode(errors='replace') if error_msg else None
                 )
-
-            return Response(status, mime_type=mime_type, body=body, gemtext=gemtext)
-        elif Response.is_redirect(status):
-            try:
-                url = await reader.readuntil(b'\r\n')
-            except (asyncio.IncompleteReadError, asyncio.LimitOverrunError):
-                raise ValueError('No url received') from None
-
-            return Response(status, url=url[:-2].decode(errors='replace'))
-        elif Response.is_tempfail(status) or Response.is_permfail(status) or Response.is_auth(status):
-            try:
-                error_msg = await reader.readuntil(b'\r\n')
-            except asyncio.IncompleteReadError as e:
-                error_msg = e.partial
-            except asyncio.LimitOverrunError:
-                raise ValueError('Error message too long') from None
-
-            return Response(
-                status,
-                error_msg=error_msg.removesuffix(b'\r\n').decode(errors='replace') if error_msg else None
-            )
-        else:
-            raise ValueError(f'Invalid response status: {status}')
+            case _:
+                raise ValueError(f'Invalid response status: {status}')
 
     def is_failure(self) -> bool:
-        return Response.is_permfail(self.status) or Response.is_tempfail(self.status)
+        return self.is_permfail() or self.is_tempfail()
 
-    @staticmethod
-    def is_input(status: int) -> bool:
-        return 10 <= status <= 19
+    def is_input(self) -> bool:
+        return 10 <= self.status <= 19
 
-    @staticmethod
-    def is_success(status: int) -> bool:
-        return 20 <= status <= 29
+    def is_success(self) -> bool:
+        return 20 <= self.status <= 29
 
-    @staticmethod
-    def is_redirect(status: int) -> bool:
-        return 30 <= status <= 39
+    def is_redirect(self) -> bool:
+        return 30 <= self.status <= 39
 
-    @staticmethod
-    def is_tempfail(status: int) -> bool:
-        return 40 <= status <= 49
+    def is_tempfail(self) -> bool:
+        return 40 <= self.status <= 49
 
-    @staticmethod
-    def is_permfail(status: int) -> bool:
-        return 50 <= status <= 59
+    def is_permfail(self) -> bool:
+        return 50 <= self.status <= 59
 
-    @staticmethod
-    def is_auth(status: int) -> bool:
-        return 60 <= status <= 69
+    def is_auth(self) -> bool:
+        return 60 <= self.status <= 69
 
     @staticmethod
     def parse_mime_type(mime_type: Optional[bytes]) -> MimeType:

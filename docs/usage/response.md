@@ -9,8 +9,8 @@ Several attributes and methods in `tender.Response` are available:
     - `prompt` is the prompt as a string
   - For success responses:
     - `body` is the raw response body as bytes
-    - `mime_type` is a `tender.MimeType` instance (read below for more info)
-    - `gemtext` may be a `tender.Gemtext` instance if the returned MIME type is `text/gemini`, or `None` instead. Read below for more info
+    - `mime_type` is a `tender.MimeType` instance. [More info](#inspecting-the-responses-mime-type)
+    - `gemtext` may be a `tender.Gemtext` instance if the returned MIME type is `text/gemini`, or `None` instead. [More info](#reading-the-parsed-gemtext)
   - For redirect responses:
     - `url` is the redirect URL as a string
   - For temporary failure, permanent failure and auth responses:

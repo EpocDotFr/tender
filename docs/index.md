@@ -5,11 +5,11 @@ A [Gemini](https://geminiprotocol.net/) (the protocol) low-level client, impleme
 ## Features
 
   - Send Gemini requests
-    - Supports custom SSL certificates
+    - Supports client SSL certificates
   - Receive Gemini responses
     - Inspect responses
     - Automatic Gemtext parsing
-    - Automatic `gemini` protocol registration in `urllib.parse`
+  - Automatic `gemini` scheme registration in `urllib.parse`
 
 ## Planned features
 
