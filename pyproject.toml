@@ -22,7 +22,7 @@ license = "LicenseRef-DBAD"
 license-files = ['LICENSE.md']
 
 [project.urls]
-Documentation = "https://github.com/EpocDotFr/tender?tab=readme-ov-file#usage"
+Documentation = "https://epocdotfr.github.io/tender/"
 Repository = "https://github.com/EpocDotFr/tender"
 Issues = "https://github.com/EpocDotFr/tender/issues"
 Changelog = "https://github.com/EpocDotFr/tender/releases"
@@ -35,6 +35,7 @@ build-backend = "setuptools.build_meta"
 dev = [
     "twine~=7.0.0",
     "build~=1.6.0",
+    "zensical~=0.1.0",
 ]
 
 [tool.setuptools.dynamic]
