@@ -2,7 +2,7 @@
 use_directory_urls = false
 site_url = "https://epocdotfr.github.io/tender/"
 site_name = "Tender documentation"
-site_description = ""
+site_description = "A Gemini (the protocol) low-level client, implemented in Python"
 site_author = "Maxime 'Epoc' Gross"
 
 copyright = "Copyright &copy; 2026 Maxime 'Epoc' Gross"
