@@ -1,6 +1,6 @@
 # Sending requests
 
-As simple as (all examples assume you already have an asyncio context):
+Use [tender.request][] (all examples assume you already have an asyncio context):
 
 ```python
 import tender
@@ -17,7 +17,7 @@ except OSError:
     ...
 ```
 
-A `tender.Response` instance will be returned.
+A [tender.Response][] instance will be returned.
 
 ## Custom timeout
 

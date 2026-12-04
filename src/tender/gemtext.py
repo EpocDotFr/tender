@@ -5,43 +5,80 @@ text_regex = re.compile(r'=>\s*(?P<url>\S+)(?:\s+(?P<label>.+))?')
 
 
 class Text(NamedTuple):
+    """A line of text."""
+
     text: str
+    """The text. An empty string denotes just a line break."""
 
 
 class Link(NamedTuple):
+    """A link."""
+
     url: str
-    label: Optional[str] = None
+    """The target URL."""
+
+    label: Optional[str]
+    """The optional label for the link."""
 
 
 class Heading1(NamedTuple):
+    """A level 1 subtitle."""
+
     text: str
+    """The subtitle text."""
 
 
 class Heading2(NamedTuple):
+    """A level 2 subtitle."""
+
     text: str
+    """The subtitle text."""
 
 
 class Heading3(NamedTuple):
+    """A level 3 subtitle."""
+
     text: str
+    """The subtitle text."""
 
 
 class ListItem(NamedTuple):
+    """A list item."""
+
     text: str
+    """The text of the list item."""
 
 
 class Quote(NamedTuple):
+    """A quote."""
+
     text: str
+    """The content of the quote."""
 
 
 class Preformatted(NamedTuple):
+    """A preformatted text."""
+
     text: str
-    alt: Optional[str] = None
+    """The preformatted text."""
+
+    alt: Optional[str]
+    """The optional "alt" text."""
 
 
 class Gemtext:
+    """A parsed Gemtext document.
+
+    !!! warning
+
+        This class is not meant to be instantiated manually.
+    """
     def __init__(self, lang: Optional[Union[str, List[str]]] = None):
         self.lines: List[Union[Text, Link, Heading1, Heading2, Heading3, ListItem, Quote, Preformatted]] = []
+        """A list of parsed lines constituting the Gemtext document."""
+
         self.lang: Optional[List[str]] = lang if isinstance(lang, list) else lang.split(',') if isinstance(lang, str) else None
+        """A list of language codes or `None` if there's none."""
 
     def text(self, text: str) -> None:
         self.lines.append(

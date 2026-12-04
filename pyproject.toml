@@ -36,6 +36,7 @@ dev = [
     "twine~=7.0.0",
     "build~=1.6.0",
     "zensical~=0.1.0",
+    "mkdocstrings[python]~=1.0",
 ]
 
 [tool.setuptools.dynamic]

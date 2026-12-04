@@ -2,7 +2,7 @@
 
 The Gemini protocol *requires* usage of TLS >= 1.2. The first thing you thus have to do is to set up an SSL context.
 
-A bare-minimum, Gemini-compliant context can be created and used right away:
+A bare-minimum, Gemini-compliant context can be created and used right away by using [tender.create_default_ssl_context][]:
 
 ```python
 import tender
@@ -10,14 +10,12 @@ import tender
 context = tender.create_default_ssl_context()
 ```
 
-This method creates a preconfigured [ssl.SSLContext](https://docs.python.org/3.14/library/ssl.html#ssl.SSLContext)
-instance. This context will *not* validate any certificate and will accept *any* certificate since most Gemini
-servers use self-signed certificates.
+This function creates a preconfigured [ssl.SSLContext][] instance. This context will *not* validate any certificate and
+will accept *any* certificate since most Gemini servers use self-signed certificates.
 
 ## Using a client certificate
 
-Create a default SSL context, and set your certificates using Python's
-[load_cert_chain()](https://docs.python.org/3.14/library/ssl.html#ssl.SSLContext.load_cert_chain):
+Create a default SSL context as explained above, and set your certificates using Python's [ssl.SSLContext.load_cert_chain][]:
 
 ```python
 import tender

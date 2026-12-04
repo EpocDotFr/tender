@@ -10,6 +10,13 @@ logger = logging.getLogger('tender')
 
 
 async def request(url: str, ssl_context: ssl.SSLContext, timeout: float | int = 5) -> Response:
+    """Asynchronously send a Gemini request to the given URL.
+
+    Args:
+        url: The target URL.
+        ssl_context: The SSL context to use. See also [SSL](ssl.md).
+        timeout: The timeout in seconds.
+    """
     if len(url.encode()) > MAX_URL_LENGTH:
         raise ValueError(f'URL too long (must be max {MAX_URL_LENGTH} bytes)')
 

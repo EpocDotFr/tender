@@ -5,6 +5,12 @@ import asyncio
 
 
 class Response:
+    """A Gemini response.
+
+    !!! warning
+
+        This class is not meant to be instantiated manually.
+    """
     def __init__(
         self,
         status: int,
@@ -15,13 +21,26 @@ class Response:
         url: Optional[str] = None,
         error_msg: Optional[str] = None
     ):
-        self.status = status
-        self.body = body
-        self.mime_type = mime_type
-        self.gemtext = gemtext
-        self.prompt = prompt
-        self.url = url
-        self.error_msg = error_msg
+        self.status: int = status
+        """The response status."""
+
+        self.body: Optional[bytes] = body
+        """The raw response body if the response is successful."""
+
+        self.mime_type: Optional[MimeType] = mime_type
+        """The parsed MIME type if the response is successful."""
+
+        self.gemtext: Optional[Gemtext] = gemtext
+        """The parsed Gemtext document if the response is successful and if the returned MIME type is `text/gemini` or `None` instead."""
+
+        self.prompt: Optional[str] = prompt
+        """The prompt if the response asks for input."""
+
+        self.url: Optional[str] = url
+        """The redirect URL if the response is a redirection."""
+
+        self.error_msg: Optional[str] = error_msg
+        """The error message if the response is a permanent, temporary or authentication-related failure or `None` if there's none."""
 
     @staticmethod
     async def create(reader: asyncio.StreamReader) -> Response:
@@ -94,24 +113,31 @@ class Response:
                 raise ValueError(f'Invalid response status: {status}')
 
     def is_failure(self) -> bool:
+        """Determines whether the response is a permanent or temporary failure."""
         return self.is_permfail() or self.is_tempfail()
 
     def is_input(self) -> bool:
+        """Determines whether the response asks for an input."""
         return 10 <= self.status <= 19
 
     def is_success(self) -> bool:
+        """Determines whether the response is successful."""
         return 20 <= self.status <= 29
 
     def is_redirect(self) -> bool:
+        """Determines whether the response is a redirection."""
         return 30 <= self.status <= 39
 
     def is_tempfail(self) -> bool:
+        """Determines whether the response is a temporary failure."""
         return 40 <= self.status <= 49
 
     def is_permfail(self) -> bool:
+        """Determines whether the response is a permanent failure."""
         return 50 <= self.status <= 59
 
     def is_auth(self) -> bool:
+        """Determines whether the response is an authentication-related one."""
         return 60 <= self.status <= 69
 
     @staticmethod

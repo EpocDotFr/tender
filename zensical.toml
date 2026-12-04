@@ -19,7 +19,7 @@ nav = [
   "installation.md",
   "ssl.md",
   "request.md",
-  "response.md",
+  "reference.md",
 ]
 
 [project.theme]
@@ -127,3 +127,21 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+[project.plugins.autorefs]
+
+[project.plugins.mkdocstrings]
+handlers.python.options.show_source = false
+handlers.python.options.show_signature_annotations = true
+handlers.python.options.separate_signature = true
+handlers.python.options.signature_crossrefs = true
+handlers.python.options.show_root_toc_entry = false
+handlers.python.options.show_root_members_full_path = true
+handlers.python.options.members_order = "__all__"
+handlers.python.options.group_by_category = false
+handlers.python.inventories = [
+  "https://docs.python.org/3.14/objects.inv"
+]
+handlers.python.paths = [
+  "src"
+]
