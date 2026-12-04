@@ -17,23 +17,9 @@ repo_name = "EpocDotFr/tender"
 nav = [
   "index.md",
   "installation.md",
-
-  { "Usage" = [
-    "usage/ssl.md",
-    "usage/request.md",
-    "usage/response.md",
-  ] },
-
-  { "Links" = [
-    { "PyPI" = "https://pypi.org/project/gemini-tender/" },
-    { "Issue tracker" = "https://github.com/EpocDotFr/tender/issues" },
-    { "Changelog" = "https://github.com/EpocDotFr/tender/releases" },
-  ] },
-
-  { "See also" = [
-    { "Harbor" = "https://epocdotfr.github.io/harbor/" },
-    { "Wayfarer" = "https://epocdotfr.github.io/wayfarer/" },
-  ] },
+  "ssl.md",
+  "request.md",
+  "response.md",
 ]
 
 [project.theme]
@@ -96,13 +82,20 @@ scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/github"
-# link = "https://github.com/user/repo"
+[[project.extra.social]]
+name = "PyPI"
+icon = "fontawesome/brands/python"
+link = "https://pypi.org/project/gemini-tender/"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/mastodon"
-# link = "https://fosstodon.org/@user"
+[[project.extra.social]]
+name = "Issue tracker"
+icon = "fontawesome/solid/bug"
+link = "https://github.com/EpocDotFr/tender/issues"
+
+[[project.extra.social]]
+name = "Changelog"
+icon = "fontawesome/solid/scroll"
+link = "https://github.com/EpocDotFr/tender/releases"
 
 [project.markdown_extensions]
 abbr = {}
