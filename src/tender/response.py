@@ -78,7 +78,7 @@ class Response:
                     raise ValueError('No url received') from None
 
                 return Response(status, url=url[:-2].decode(errors='replace'))
-            case 4 | 5 | 6:  # Temporary failure, permanent failure, auth
+            case 4 | 5 | 6: # Temporary failure, permanent failure, auth
                 try:
                     error_msg = await reader.readuntil(b'\r\n')
                 except asyncio.IncompleteReadError as e:
