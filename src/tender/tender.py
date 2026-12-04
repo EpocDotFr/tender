@@ -14,7 +14,7 @@ async def request(url: str, ssl_context: ssl.SSLContext, timeout: float | int = 
 
     Args:
         url: The target URL.
-        ssl_context: The SSL context to use. See also [SSL](ssl.md).
+        ssl_context: The SSL context to use. See also [Setting up the SSL context](ssl.md).
         timeout: The timeout in seconds.
     """
     if len(url.encode()) > MAX_URL_LENGTH:
