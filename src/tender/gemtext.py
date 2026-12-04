@@ -1,7 +1,7 @@
 from typing import NamedTuple, Optional, List, Union
 import re
 
-text_regex = re.compile(r'=>\s*(?P<url>\S+)(?:\s+(?P<label>.+))?')
+link_regex = re.compile(r'=>\s*(?P<url>\S+)(?:\s+(?P<label>.+))?')
 
 
 class Text(NamedTuple):
@@ -142,7 +142,7 @@ class Gemtext:
             elif pre:
                 pre_text += f'{line}\r\n'
             elif line.startswith('=>'):
-                match = text_regex.fullmatch(line)
+                match = link_regex.fullmatch(line)
 
                 if match:
                     match = match.groupdict()
