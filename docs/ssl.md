@@ -24,4 +24,6 @@ context = tender.create_default_ssl_context()
 context.load_cert_chain('cert.pem', 'key.pem')
 ```
 
-Note that you must of course use one context per identity.
+!!! note
+
+    You must use one context per identity.
