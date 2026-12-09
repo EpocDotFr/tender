@@ -19,7 +19,7 @@ async def request(url: str, ssl_context: ssl.SSLContext, timeout: float | int = 
 
     Raises:
         ValueError: On invalid or malformed URL or response
-        TimeoutError: When the whole request duration exceeds the given `timeout`
+        TimeoutError: When the whole request duration exceeds the given `timeout`. Note it's an [OSError][] subclass.
         OSError: All other errors
     """
     if len(url.encode()) > MAX_URL_LENGTH:

@@ -11,6 +11,7 @@ class Response:
 
         This class is not meant to be instantiated manually.
     """
+
     def __init__(
         self,
         status: int,

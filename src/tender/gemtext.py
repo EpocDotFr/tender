@@ -73,6 +73,7 @@ class Gemtext:
 
         This class is not meant to be instantiated manually.
     """
+
     def __init__(self, lang: Optional[Union[str, List[str]]] = None):
         self.lines: List[Union[Text, Link, Heading1, Heading2, Heading3, ListItem, Quote, Preformatted]] = []
         """A list of parsed lines constituting the Gemtext document."""
