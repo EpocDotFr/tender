@@ -16,6 +16,11 @@ async def request(url: str, ssl_context: ssl.SSLContext, timeout: float | int = 
         url: The target URL.
         ssl_context: The SSL context to use. See also [Setting up the SSL context](ssl.md).
         timeout: The timeout in seconds.
+
+    Raises:
+        ValueError: On invalid or malformed URL or response
+        TimeoutError: When the whole request duration exceeds the given `timeout`
+        OSError: All other errors
     """
     if len(url.encode()) > MAX_URL_LENGTH:
         raise ValueError(f'URL too long (must be max {MAX_URL_LENGTH} bytes)')

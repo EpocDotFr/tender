@@ -7,14 +7,7 @@ import tender
 
 context = ...
 
-try:
-    response = await tender.request('gemini://geminiprotocol.net/', context)
-except ValueError:
-    # On invalid URL or malformed response
-    ...
-except OSError:
-    # All other errors
-    ...
+response = await tender.request('gemini://geminiprotocol.net/', context)
 ```
 
 A [tender.Response][] instance will be returned.
@@ -28,15 +21,5 @@ import tender
 
 context = ...
 
-try:
-    response = await tender.request('gemini://geminiprotocol.net/', context, timeout=10) # 10 seconds
-except TimeoutError: # Note it's an OSError subclass
-    # Timeout reached
-    ...
-except ValueError:
-    # On invalid URL or malformed response
-    ...
-except OSError:
-    # All other errors
-    ...
+response = await tender.request('gemini://geminiprotocol.net/', context, timeout=10) # 10 seconds
 ```
